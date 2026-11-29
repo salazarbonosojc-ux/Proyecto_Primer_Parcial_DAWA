@@ -1,0 +1,53 @@
+<div class="card shadow-sm mb-4">
+  <div class="card-header bg-white">
+    <h2 class="h5 mb-0">Registrar nuevo curso</h2>
+  </div>
+  <div class="card-body">
+
+    <!-- *ngIf: mensaje de confirmación al guardar -->
+    <div *ngIf="mensajeExito" class="alert alert-success">
+      El curso se registró correctamente.
+    </div>
+
+    <form>
+      <div class="row g-3">
+
+        <div class="col-md-5">
+          <label for="nombre" class="form-label">Nombre del curso</label>
+          <!-- ngModel: enlace de doble vía con la propiedad nombre -->
+          <input type="text" id="nombre" name="nombre" class="form-control"
+                 placeholder="Ej: Programación Web" [(ngModel)]="nombre">
+        </div>
+
+        <div class="col-md-4">
+          <label for="docente" class="form-label">Docente</label>
+          <input type="text" id="docente" name="docente" class="form-control"
+                 placeholder="Ej: Ing. Juan Pérez" [(ngModel)]="docente">
+        </div>
+
+        <div class="col-md-3">
+          <label for="activo" class="form-label">Estado</label>
+          <select id="activo" name="activo" class="form-select" [(ngModel)]="activo">
+            <option [ngValue]="true">Activo</option>
+            <option [ngValue]="false">Inactivo</option>
+          </select>
+        </div>
+
+      </div>
+
+      <!-- Vista previa con interpolación mientras se escribe -->
+      <p *ngIf="nombre !== ''" class="text-muted small mt-3 mb-0">
+        Vista previa: {{ nombre }} — {{ docente || '(sin docente)' }}
+      </p>
+
+      <div class="mt-3">
+        <!-- Evento (click) y deshabilitado si el formulario está incompleto -->
+        <button type="button" class="btn btn-primary" (click)="guardar()"
+                [disabled]="!formularioValido">
+          Guardar curso
+        </button>
+      </div>
+    </form>
+
+  </div>
+</div>

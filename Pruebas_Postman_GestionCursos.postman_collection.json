@@ -1,0 +1,61 @@
+{
+  "info": {
+    "name": "GestionCursosApi - Pruebas CRUD",
+    "description": "Pruebas obligatorias de los endpoints del backend (Proyecto Integrador - Desarrollo de Aplicaciones Web Avanzado). Antes de ejecutar, levanta la API con 'dotnet run' y verifica el puerto en la consola (por defecto http://localhost:5013).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5013" }
+  ],
+  "item": [
+    {
+      "name": "1. GET todos los cursos",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/cursos"
+      }
+    },
+    {
+      "name": "2. GET curso por id",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/cursos/1"
+      }
+    },
+    {
+      "name": "3. POST nuevo curso",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/cursos",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Inteligencia Artificial\",\n  \"docente\": \"Ing. Ana Torres\",\n  \"activo\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "4. PUT actualizar curso",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/cursos/4",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Inteligencia Artificial Aplicada\",\n  \"docente\": \"Ing. Ana Torres\",\n  \"activo\": false\n}"
+        }
+      }
+    },
+    {
+      "name": "5. DELETE eliminar curso",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/cursos/3"
+      }
+    }
+  ]
+}
